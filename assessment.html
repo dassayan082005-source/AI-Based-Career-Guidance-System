@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Career Assessment | Build Your Career</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="app-page">
+        <aside class="sidebar">
+            <a class="brand" href="/">
+                <span class="brand-leaf"></span> Build Your Career</a>
+                <nav class="side-nav">
+                    <span class="nav-caption">WORKSPACE</span>
+                    <a class="side-link" href="{{ url_for('dashboard') }}">
+                        <span>⌂</span> Dashboard</a>
+                        <a class="side-link active" href="{{ url_for('assessment') }}">
+                            <span>▤</span> Career assessment</a>
+                        </nav>
+                        <div class="sidebar-bottom">
+                            <div class="user-mini">
+                                <span class="user-avatar">{{ user_name[:1]|upper }}</span>
+                                <span>
+                                    <b>{{ user_name }}</b>
+                                    <small>Student account</small>
+                                </span>
+                            </div>
+                            <button class="side-link logout-button" type="button" data-logout>
+                                <span>↪</span> Sign out</button>
+                            </div>
+                        </aside>
+                        <main class="app-main">
+                            <header class="app-top">
+                                <div class="mobile-brand">
+                                    <a class="brand" href="/">
+                                        <span class="brand-leaf"></span> Build Your Career</a>
+                                    </div>
+                                    <div class="crumb">
+                                        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                                        <span>/</span> Career assessment</div>
+                                        <div class="top-user">
+                                            <span>{{ user_name }}</span>
+                                            <span class="user-avatar">{{ user_name[:1]|upper }}</span>
+                                        </div>
+                                    </header>
+                                    <div class="assessment-page">
+                                        <div class="assessment-heading">
+                                            <p class="eyebrow">CAREER EXPLORER · STEP 1 OF 1</p>
+                                            <h1>Let’s understand what<br>makes you <em>you.</em>
+                                        </h1>
+                                        <p>Your answers help the model find career paths you may want to explore.</p>
+                                    </div>
+                                    <div class="assessment-layout">
+                                        <form id="careerForm" class="panel assessment-form">
+                                            <div class="form-section-title">
+                                                <span>01</span>
+                                                <div>
+                                                    <h2>Your profile</h2>
+                                                    <p>A few basics help personalize your results.</p>
+                                                </div>
+                                            </div>
+                                            <div class="field-grid">
+                                                <label class="field">Your marks (%)<input type="number" id="marks" name="marks" min="0" max="100" step="0.01" required placeholder="e.g. 82">
+                                                </label>
+                                                <label class="field">Your age<input type="number" id="age" name="age" min="14" max="30" required placeholder="e.g. 17">
+                                                </label>
+                                            </div>
+                                            <fieldset class="field interest-field">
+                                                <legend>
+                                                    <span>02</span> Areas that interest you</legend>
+                                                    <p class="field-help">Choose up to 3. Pick the subjects or activities you enjoy most.</p>
+                                                    <div class="interest-grid">
+                                                        <label class="interest-card">
+                                                            <input type="checkbox" name="interest" value="technology">
+                                                            <span class="interest-symbol">⌘</span>
+                                                            <span>Technology</span>
+                                                        </label>
+                                                        <label class="interest-card">
+                                                            <input type="checkbox" name="interest" value="engineering">
+                                                            <span class="interest-symbol">⚙</span>
+                                                            <span>Engineering</span>
+                                                        </label>
+                                                        <label class="interest-card">
+                                                            <input type="checkbox" name="interest" value="medicine">
+                                                            <span class="interest-symbol">+</span>
+                                                            <span>Medicine</span>
+                                                        </label>
+                                                        <label class="interest-card">
+                                                            <input type="checkbox" name="interest" value="business">
+                                                            <span class="interest-symbol">↗</span>
+                                                            <span>Business</span>
+                                                        </label>
+                                                        <label class="interest-card">
+                                                            <input type="checkbox" name="interest" value="law">
+                                                            <span class="interest-symbol">§</span>
+                                                            <span>Law</span>
+                                                        </label>
+                                                        <label class="interest-card">
+                                                            <input type="checkbox" name="interest" value="arts">
+                                                            <span class="interest-symbol">✎</span>
+                                                            <span>Arts</span>
+                                                        </label>
+                                                        <label class="interest-card">
+                                                            <input type="checkbox" name="interest" value="teaching">
+                                                            <span class="interest-symbol">▤</span>
+                                                            <span>Teaching</span>
+                                                        </label>
+                                                        <label class="interest-card">
+                                                            <input type="checkbox" name="interest" value="sports">
+                                                            <span class="interest-symbol">◉</span>
+                                                            <span>Sports</span>
+                                                        </label>
+                                                    </div>
+                                                    <small id="interest-feedback" class="field-help" aria-live="polite">Select at least one area.</small>
+                                                </fieldset>
+                                                <label class="field skills-field">Skills you enjoy using <span class="optional">Optional</span>
+                                                <textarea id="skills" name="skills" rows="3" placeholder="For example: coding, drawing, writing, teamwork...">
+                                                </textarea>
+                                                <small class="field-help">Add a few skills to make your recommendations more personal.</small>
+                                            </label>
+                                            <div id="assessment-error" class="form-alert hidden" role="alert">
+                                            </div>
+                                            <button class="btn btn-green run-assessment" type="submit">Get my career recommendations <span>→</span>
+                                        </button>
+                                        <p class="form-disclaimer">Your recommendations are a starting point for exploration, not a final decision.</p>
+                                    </form>
+                                    <aside class="assessment-side">
+                                        <div class="side-info-card">
+                                            <span class="side-info-icon">✦</span>
+                                            <p class="eyebrow">WHAT HAPPENS NEXT</p>
+                                            <h3>Your profile meets<br>career possibilities.</h3>
+                                            <div class="mini-flow">
+                                                <div>
+                                                    <span>1</span>
+                                                    <p>
+                                                        <b>Your answers</b>
+                                                        <small>Interests, marks and skills</small>
+                                                    </p>
+                                                </div>
+                                                <div>
+                                                    <span>2</span>
+                                                    <p>
+                                                        <b>Your profile</b>
+                                                        <small>Ranks career options</small>
+                                                    </p>
+                                                </div>
+                                                <div>
+                                                    <span>3</span>
+                                                    <p>
+                                                        <b>Your report</b>
+                                                        <small>Matches, details and next steps</small>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="privacy-card">
+                                            <span>♧</span>
+                                            <p>
+                                                <b>Built for exploration</b>
+                                                <small>Use the report to start a conversation with a teacher, counselor or family member.</small>
+                                            </p>
+                                        </div>
+                                    </aside>
+                                </div>
+                            </div>
+                        </main>
+                        <div id="loading-overlay" class="loading-overlay hidden" role="status">
+                            <div class="loading-box">
+                                <span></span>
+                                <b>Building your career report</b>
+                                <small>Matching your profile with career paths…</small>
+                            </div>
+                        </div>
+                        <script src="{{ url_for('static', filename='app.js') }}">
+                        </script>
+                    </body>
+                </html>

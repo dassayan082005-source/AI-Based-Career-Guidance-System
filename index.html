@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#f7f7f2">
+        <title>Build Your Career | Career Guidance</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="marketing-page">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <span class="brand-leaf"></span> Build Your Career</a>
+                <nav>
+                    <a href="#how">How it works</a>
+                    <a href="#features">Features</a>
+                    <a class="btn btn-outline" href="{{ url_for('auth', mode='login') }}">Sign in</a>
+                    <a class="btn btn-green" href="{{ url_for('auth', mode='register') }}">Create account</a>
+                </nav>
+            </header>
+            <main>
+                <section class="landing-hero wrap">
+                    <div class="hero-copy">
+                        <p class="eyebrow">AI CAREER GUIDANCE FOR STUDENTS</p>
+                        <h1>Make your next step<br>
+                            <span>with confidence.</span>
+                        </h1>
+                        <p class="lead">Explore career paths that fit your interests, skills and academic profile. Get thoughtful recommendations and a report you can keep.</p>
+                        <div class="hero-actions">
+                            <a class="btn btn-green btn-large" href="{{ url_for('auth', mode='register') }}">Get started <span>→</span>
+                        </a>
+                        <a class="quiet-link" href="#how">See how it works</a>
+                    </div>
+                    <div class="trust-line">
+                        <span class="trust-check">✓</span> Personalised guidance · Clear next steps · Downloadable report</div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="visual-header">
+                            <span class="brand-mini">✦ Build Your Career</span>
+                            <span class="status-pill">
+                                <i>
+                                </i> CAREER EXPLORER</span>
+                            </div>
+                            <div class="visual-title">Your next chapter<br>starts with a question.</div>
+                            <div class="visual-options">
+                                <div class="visual-option option-one">
+                                    <span>01</span>
+                                    <b>What interests you?</b>
+                                    <small>Start with what you enjoy</small>
+                                </div>
+                                <div class="visual-option option-two">
+                                    <span>02</span>
+                                    <b>Where could it lead?</b>
+                                    <small>Explore careers that fit</small>
+                                </div>
+                            </div>
+                            <div class="visual-footer">
+                                <span>PERSONALISED CAREER REPORT</span>
+                                <span>✦</span>
+                            </div>
+                            <div class="visual-shape">
+                            </div>
+                        </div>
+                    </section>
+                    <section id="how" class="section wrap">
+                        <div class="section-intro">
+                            <p class="eyebrow">A CLEARER WAY FORWARD</p>
+                            <h2>From self-discovery<br>to your next step.</h2>
+                            <p>A simple process that turns your interests and profile into career ideas you can explore.</p>
+                        </div>
+                        <div class="process-grid">
+                            <article>
+                                <span class="process-no">01</span>
+                                <div class="process-icon">◎</div>
+                                <h3>Tell us about yourself</h3>
+                                <p>Share your marks, age, interests and skills.</p>
+                            </article>
+                            <article>
+                                <span class="process-no">02</span>
+                                <div class="process-icon">⌘</div>
+                                <h3>Get career matches</h3>
+                                <p>Your profile is matched with career options that fit your interests.</p>
+                            </article>
+                            <article>
+                                <span class="process-no">03</span>
+                                <div class="process-icon">▤</div>
+                                <h3>Plan what’s next</h3>
+                                <p>Review career details and download your report.</p>
+                            </article>
+                        </div>
+                    </section>
+                    <section id="features" class="feature-band">
+                        <div class="wrap feature-inner">
+                            <div>
+                                <p class="eyebrow">BUILT FOR EXPLORATION</p>
+                                <h2>Useful guidance.<br>All in one place.</h2>
+                            </div>
+                            <div class="feature-list">
+                                <div>
+                                    <span>01</span>
+                                    <p>
+                                        <b>Personal dashboard</b>
+                                        <small>Pick up where you left off.</small>
+                                    </p>
+                                </div>
+                                <div>
+                                    <span>02</span>
+                                    <p>
+                                        <b>Career assessment</b>
+                                        <small>Bring your interests and profile together.</small>
+                                    </p>
+                                </div>
+                                <div>
+                                    <span>03</span>
+                                    <p>
+                                        <b>Saveable results</b>
+                                        <small>Keep your recommendations in a PDF.</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="closing wrap">
+                        <p class="eyebrow">YOUR FUTURE IS OPEN</p>
+                        <h2>Start with one small step.</h2>
+                        <p>Create an account and explore the paths that could fit you.</p>
+                        <a class="btn btn-green btn-large" href="{{ url_for('auth', mode='register') }}">Create your account <span>→</span>
+                    </a>
+                </section>
+            </main>
+            <footer class="footer">
+                <div class="wrap footer-inner">
+                    <a class="brand" href="/">
+                        <span class="brand-leaf">✦</span> Build Your Career</a>
+                        <span>Career guidance for curious minds.</span>
+                        <span>© 2026 Build Your Career</span>
+                    </div>
+                </footer>
+            </body>
+        </html>

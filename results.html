@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Your Career Report | Build Your Career</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="app-page">
+        <aside class="sidebar">
+            <a class="brand" href="/">
+                <span class="brand-leaf">✦</span> Build Your Career</a>
+                <nav class="side-nav">
+                    <span class="nav-caption">WORKSPACE</span>
+                    <a class="side-link" href="{{ url_for('dashboard') }}">
+                        <span>⌂</span> Dashboard</a>
+                        <a class="side-link" href="{{ url_for('assessment') }}">
+                            <span>▤</span> Career assessment</a>
+                            <a class="side-link active" href="{{ url_for('dashboard') }}#reports">
+                                <span>◷</span> My reports</a>
+                            </nav>
+                            <div class="sidebar-bottom">
+                                <div class="user-mini">
+                                    <span class="user-avatar">{{ user_name[:1]|upper }}</span>
+                                    <span>
+                                        <b>{{ user_name }}</b>
+                                        <small>Student account</small>
+                                    </span>
+                                </div>
+                                <button class="side-link logout-button" type="button" data-logout>
+                                    <span>↪</span> Sign out</button>
+                                </div>
+                            </aside>
+                            <main class="app-main">
+                                <header class="app-top">
+                                    <div class="mobile-brand">
+                                        <a class="brand" href="/">
+                                            <span class="brand-leaf">✦</span> Build Your Career</a>
+                                        </div>
+                                        <div class="crumb">
+                                            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                                            <span>/</span> Career report</div>
+                                            <div class="top-user">
+                                                <span>{{ user_name }}</span>
+                                                <span class="user-avatar">{{ user_name[:1]|upper }}</span>
+                                            </div>
+                                        </header>
+                                        <div class="report-page">
+                                            <div class="report-title-row">
+                                                <div>
+                                                    <p class="eyebrow">PERSONAL CAREER REPORT</p>
+                                                    <h1>Your paths to explore.</h1>
+                                                    <p>Created {{ report.savedAt or report.timestamp }}</p>
+                                                </div>
+                                                <div class="report-actions">
+                                                    <a class="btn btn-outline" href="{{ url_for('assessment') }}">Retake assessment</a>
+                                                    <button class="btn btn-green" data-download="{{ report.report_id }}">Download PDF <span>↓</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="report-summary">
+                                            <div>
+                                                <span class="summary-icon">✦</span>
+                                                <div>
+                                                    <small>Prepared for</small>
+                                                    <b>{{ report.name }}</b>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <small>Assessment profile</small>
+                                                <b>{{ report.marks }}% marks · Age {{ report.age }}</b>
+                                            </div>
+                                            <div>
+                                                <small>Interests selected</small>
+                                                <b>{{ report.interests|join(', ') }}</b>
+                                            </div>
+                                    </div>
+                                    <div class="report-content">
+                                        <section>
+                                            <div class="content-heading">
+                                                <div>
+                                                    <p class="eyebrow">YOUR TOP MATCHES</p>
+                                                    <h2>Career recommendations</h2>
+                                                    <p>Use these options to guide further research and conversations.</p>
+                                                </div>
+                                                
+                                            </div>
+                                            <div class="career-results">
+                                                {% for career in report.topCareers %}
+                                                    <article class="career-result">
+                                                        <h3>{{ loop.index }}. {{ career.name }}</h3>
+                                                        <p>
+                                                            <strong>{{ career.adjustedMatch }}% match</strong> · Growth {{ career.growth }}/10</p>
+                                                            <div class="career-detail-grid">
+                                                                {% for label, value in [('Typical salary', career.salary), ('Entrance exam', career.entrance), ('Best subjects', career.subjects|join(', ')), ('Colleges', career.colleges|join(', ')), ('Skills to build', career.skills|join(', '))] %}
+                                                                    <p>
+                                                                        <b>{{ label }}</b>
+                                                                        <br>{{ value }}</p>
+                                                                    {% endfor %}
+                                                                </div>
+                                                            </article>
+                                                        {% endfor %}
+                                                    </div>
+                                                </section>
+                                                <aside class="report-aside">
+                                                    <div class="tips-card">
+                                                        <p class="eyebrow">SUGGESTED NEXT STEPS</p>
+                                                        <h3>Turn ideas into action.</h3>
+                                                        <ul>
+                                                            {% for tip in report.tips %}
+                                                                <li>{{ tip }}</li>
+                                                            {% endfor %}
+                                                        </ul>
+                                                    </div>
+                                                    <div class="compare-card">
+                                                        <p class="eyebrow">COMPARE YOUR OPTIONS</p>
+                                                        <h3>At a glance</h3>
+                                                        <div class="compare-bars">
+                                                            {% for c in report.topCareers[:3] %}
+                                                                <p>{{ c.name }} · {{ c.adjustedMatch }}%<br>
+                                                                    <progress max="100" value="{{ c.adjustedMatch }}">
+                                                                    </progress>
+                                                                </p>
+                                                            {% endfor %}
+                                                        </div>
+                                                        <small>Use these comparisons as a guide while exploring each career.</small>
+                                                    </div>
+                                                </aside>
+                                            </div>
+                                            <div class="report-bottom">
+                                                <p>
+                                                    <b>A note about these results</b>
+                                                    <br>Recommendations are generated from your answers and the project dataset. They are not a guarantee of admission, salary or career success. Explore each path and seek advice before making decisions.</p>
+                                                    <a class="quiet-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+                                                </div>
+                                            </div>
+                                        </main>
+                                        <script src="{{ url_for('static', filename='app.js') }}">
+                                        </script>
+                                    </body>
+                                </html>

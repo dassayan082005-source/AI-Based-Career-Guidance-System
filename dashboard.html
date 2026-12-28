@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Dashboard | Build Your Career</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="app-page">
+        <aside class="sidebar">
+            <a class="brand" href="/">
+                <span class="brand-leaf"></span> Build Your Career</a>
+                <nav class="side-nav">
+                    <span class="nav-caption">WORKSPACE</span>
+                    <a class="side-link active" href="{{ url_for('dashboard') }}">
+                        <span>⌂</span> Dashboard</a>
+                        <a class="side-link" href="{{ url_for('assessment') }}">
+                            <span>▤</span> Career assessment</a>
+                            <a class="side-link" href="#reports">
+                                <span>◷</span> My reports</a>
+                            </nav>
+                            <div class="sidebar-bottom">
+                                <div class="user-mini">
+                                    <span class="user-avatar">{{ user_name[:1]|upper }}</span>
+                                    <span>
+                                        <b>{{ user_name }}</b>
+                                        <small>Student account</small>
+                                    </span>
+                                </div>
+                                <button class="side-link logout-button" type="button" data-logout>
+                                    <span>↪</span> Sign out</button>
+                                </div>
+                            </aside>
+                            <main class="app-main">
+                                <header class="app-top">
+                                    <div class="mobile-brand">
+                                        <a class="brand" href="/">
+                                            <span class="brand-leaf">✦</span> Build Your Career</a>
+                                        </div>
+                                        <div class="crumb">Workspace <span>/</span> Dashboard</div>
+                                        <div class="top-user">
+                                            <span>{{ user_name }}</span>
+                                            <span class="user-avatar">{{ user_name[:1]|upper }}</span>
+                                        </div>
+                                    </header>
+                                    <div class="dashboard-content">
+                                        <div class="welcome-row">
+                                            <div>
+                                                <p class="eyebrow">STUDENT DASHBOARD</p>
+                                                <h1>Welcome back, {{ user_name.split()[0] }}.</h1>
+                                                <p>Explore career options at your own pace. Your next step starts here.</p>
+                                            </div>
+                                            <a class="btn btn-green" href="{{ url_for('assessment') }}">Start assessment <span>→</span>
+                                        </a>
+                                    </div>
+                                    <div class="stat-grid">
+                                        <article class="stat-card">
+                                            <span class="stat-icon sage">▤</span>
+                                            <div>
+                                                <small>Assessments completed</small>
+                                                <b>{{ total_reports }}</b>
+                                            </div>
+                                        </article>
+                                        <article class="stat-card">
+                                            <span class="stat-icon sand">✦</span>
+                                            <div>
+                                                <small>Latest recommendations</small>
+                                                <b>{{ reports[0].report.topCareers|length if reports else 0 }}</b>
+                                            </div>
+                                        </article>
+                                        <article class="stat-card">
+                                            <span class="stat-icon bluegray">◷</span>
+                                            <div>
+                                                <small>Reports saved</small>
+                                                <b>{{ total_reports }}</b>
+                                            </div>
+                                        </article>
+                                    </div>
+                                    <div class="dashboard-grid">
+                                        <section class="panel assessment-panel">
+                                            <div class="panel-heading">
+                                                <div>
+                                                    <p class="eyebrow">YOUR NEXT STEP</p>
+                                                    <h2>Career assessment</h2>
+                                                </div>
+                                                <span class="panel-mark">01</span>
+                                            </div>
+                                            <p>Share your interests, academic marks and skills to receive career recommendations.</p>
+                                            <div class="assessment-preview">
+                                                <div class="preview-line">
+                                                    <span>Interests</span>
+                                                    <b>Choose up to 3</b>
+                                                </div>
+                                                <div class="preview-line">
+                                                    <span>Profile</span>
+                                                    <b>Marks + age</b>
+                                                </div>
+                                                <div class="preview-line">
+                                                    <span>Results</span>
+                                                    <b>Career matches + report</b>
+                                                </div>
+                                            </div>
+                                            <a class="btn btn-green" href="{{ url_for('assessment') }}">Begin assessment <span>→</span>
+                                        </a>
+                                    </section>
+                                    <section class="panel latest-panel">
+                                        <div class="panel-heading">
+                                            <div>
+                                                <p class="eyebrow">MOST RECENT</p>
+                                                <h2>Latest report</h2>
+                                            </div>
+                                            <a class="quiet-link" href="#reports">View history</a>
+                                        </div>
+                                        {% if reports %}
+                                            <p class="report-date">Created {{ reports[0].created_at }}</p>
+                                            <div class="latest-career">
+                                                <span class="career-number">01</span>
+                                                <div>
+                                                    <small>Top career match</small>
+                                                    <b>{{ reports[0].report.topCareers[0].name }}</b>
+                                                </div>
+                                                <span class="match-chip">{{ reports[0].report.topCareers[0].adjustedMatch }}% match</span>
+                                            </div>
+                                            <div class="latest-actions">
+                                                <a class="quiet-link" href="{{ url_for('results_page', report_id=reports[0].id) }}">Open report →</a>
+                                                <button class="text-button" type="button" data-download="{{ reports[0].id }}">Download PDF</button>
+                                            </div>
+                                        {% else %}
+                                            <div class="empty-state">
+                                                <span>✦</span>
+                                                <b>Your first report will appear here.</b>
+                                                <small>Complete an assessment to see your career matches.</small>
+                                                <a class="quiet-link" href="{{ url_for('assessment') }}">Start your first assessment →</a>
+                                            </div>
+                                        {% endif %}
+                                    </section>
+                                </div>
+                                <section class="panel history-panel" id="reports">
+                                    <div class="panel-heading">
+                                        <div>
+                                            <p class="eyebrow">YOUR SAVED WORK</p>
+                                            <h2>Assessment history</h2>
+                                        </div>
+                                        <span class="history-count">{{ total_reports }} report{{ '' if total_reports == 1 else 's' }}</span>
+                                    </div>
+                                    {% if reports %}
+                                        <div class="history-list">
+                                            {% for item in reports %}
+                                                <div class="history-row">
+                                                    <span class="history-icon">▤</span>
+                                                    <div class="history-name">
+                                                        <b>Career assessment</b>
+                                                        <small>{{ item.created_at }}</small>
+                                                    </div>
+                                                    <span class="history-match">{{ item.report.topCareers[0].name if item.report.topCareers else 'Recommendations' }}</span>
+                                                    <a class="history-open" href="{{ url_for('results_page', report_id=item.id) }}">Open →</a>
+                                                    <button class="icon-button" type="button" aria-label="Download report" data-download="{{ item.id }}">↓</button>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    {% else %}
+                                        <p class="history-empty">Your completed assessments and reports will be listed here.</p>
+                                    {% endif %}
+                                </section>
+                                <p class="dashboard-note">Career recommendations are intended to support exploration. Consider your own goals and seek advice from a qualified counselor when making important decisions.</p>
+                            </div>
+                        </main>
+                        <script src="{{ url_for('static', filename='app.js') }}">
+                        </script>
+                    </body>
+                </html>

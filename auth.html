@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Sign in | Build Your Career</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="auth-page">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <span class="brand-leaf"></span> Build Your Career</a>
+                <a class="quiet-link" href="/">← Back to home</a>
+            </header>
+            <main class="auth-wrap">
+                <section class="auth-aside">
+                    <p class="eyebrow">YOUR CAREER EXPLORER</p>
+                    <h1>Find a direction<br>that feels <em>like you.</em>
+                </h1>
+                <p>Sign in to continue your journey, or create an account to save your recommendations.</p>
+                <div class="auth-aside-note">
+                    <span></span>
+                    <div>
+                        <b>Your progress, in one place</b>
+                        <small>Assessment history and reports stay on your dashboard.</small>
+                    </div>
+                </div>
+            </section>
+            <section class="auth-card">
+                <div class="auth-tabs">
+                    <button type="button" data-mode="login" class="auth-tab {{ 'active' if mode == 'login' else '' }}">Sign in</button>
+                    <button type="button" data-mode="register" class="auth-tab {{ 'active' if mode == 'register' else '' }}">Create account</button>
+                </div>
+                <div id="auth-error" class="form-alert hidden" role="alert">
+                </div>
+                <form id="login-form" class="auth-form {{ 'hidden' if mode != 'login' else '' }}">
+                    <h2>Welcome back</h2>
+                    <p>Sign in to open your student dashboard.</p>
+                    <label>Email address<input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+                    </label>
+                    <label>Password<input type="password" name="password" autocomplete="current-password" required placeholder="Your password">
+                    </label>
+                    <button class="btn btn-green auth-submit" type="submit">Sign in <span>→</span>
+                </button>
+            </form>
+            <form id="register-form" class="auth-form {{ 'hidden' if mode != 'register' else '' }}">
+                <h2>Create your account</h2>
+                <p>Save your career assessments and reports.</p>
+                <label>Full name<input type="text" name="name" autocomplete="name" required minlength="2" placeholder="Your name">
+                </label>
+                <label>Email address<input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+                </label>
+                <label>Password<input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+                </label>
+                <button class="btn btn-green auth-submit" type="submit">Create account <span>→</span>
+            </button>
+        </form>
+        <p class="auth-footnote">By continuing, you agree to use Build Your Career as a career exploration aid.</p>
+    </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}">
+</script>
+</body>
+</html>
